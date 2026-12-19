@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEBGBX CALL</title>
+<style>
+body{background:#000;color:#fff;font-family:Arial;margin:0}
+.app{max-width:430px;margin:0 auto;padding-bottom:110px}
+.top{padding:16px;display:flex;justify-content:space-between}
+.logo{font-size:26px;font-weight:800}.logo span{color:#25D366}
+.card{background:#1C1C1E;border-radius:20px;padding:14px;margin:12px 16px}
+.btn{width:100%;padding:14px;border:none;border-radius:30px;font-weight:800;background:#25D366;color:#000;margin-top:10px}
+.btn.g{background:#2C2C2E;color:#fff}
+.sub{font-size:13px;color:#8E8E93}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 26px}
+.k{aspect-ratio:1;border-radius:50%;border:none;background:#1C1C1E;color:#fff;font-size:26px}
+.gc{width:74px;height:74px;border-radius:50%;background:#25D366;border:none;font-size:30px;display:block;margin:14px auto}
+.bot{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#1C1C1E;display:flex;gap:10px;padding:12px 12px 18px;z-index:50}
+.tab{flex:1;text-align:center;padding:14px 0;border-radius:16px;background:#2C2C2E;color:#8E8E93;font-weight:800;border:2px solid transparent}
+.tab.on{background:#25D366;color:#000;border-color:#25D366}
+.ov{position:fixed;inset:0;background:#000;z-index:100;display:none;flex-direction:column;align-items:center;padding:40px 20px;text-align:center}
+.big{width:140px;height:140px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:65px;font-weight:800;color:#000;margin:26px 0 10px}
+.cb{background:#1C1C1E;border:none;border-radius:50%;width:70px;height:70px;color:#fff}
+.end{width:74px;height:74px;border-radius:50%;background:#FF3B30;border:none;font-size:30px;margin:18px auto 0}
+</style></head><body>
+<div class="app">
+<div class="top"><div class="logo">SEBGBX <span>CALL</span></div><div>📞</div></div>
+<div class="card"><b>My Number:</b> <span id="myN" style="color:#25D366"></span><br><button class="btn g" onclick="chgNum()">Change My Number</button></div>
+<div id="v-call"><h2 style="padding:0 18px">Recent</h2><div id="calls" style="padding:0 18px"></div><div class="card"><b>Contacts</b><div id="cons"></div></div></div>
+<div id="v-key" style="display:none"><div style="text-align:center;font-size:32px;padding:14px" id="dial">Enter number</div><div class="keys" id="keys"></div><div style="display:flex;justify-content:center;gap:14px"><button class="cb" onclick="del()">⌫</button><button class="gc" onclick="callDial()">📞</button><button class="cb" onclick="clr()">❌</button></div></div>
+</div>
+<div style="position:fixed;bottom:110px;right:20px;width:60px;height:60px;border-radius:50%;background:#25D366;color:#000;font-size:26px;display:flex;align-items:center;justify-content:center;z-index:50" onclick="addF()">+</div>
+<div class="bot"><button class="tab on" id="tCall" onclick="sw('call')">📞 CALL</button><button class="tab" id="tKey" onclick="sw('key')">🔢 KEYPAD</button></div>
+<div class="ov" id="ov"><div style="font-size:12px;color:#8E8E93">SEBGBX CALL • REAL VOICE</div><div class="big" id="av">T</div><h2 id="nm">Trader</h2><p class="sub" id="st">Ringing...</p><p id="tm" style="font-size:30px;display:none">00:00</p><audio id="ra" autoplay playsinline></audio><div id="cC" style="display:none"><div style="display:flex;gap:18px;justify-content:center"><button class="cb" onclick="mute()">🔇<br>Mute</button><button class="end" onclick="endC()" style="margin:0">📞</button></div></div><div id="rC" style="display:none;gap:18px;margin-top:20px"><button style="width:74px;height:74px;border-radius:50%;background:#FF3B30;border:none;font-size:30px" onclick="rej()">❌</button><button style="width:74px;height:74px;border-radius:50%;background:#25D366;border:none;font-size:30px" onclick="ans()">✅</button></div><div id="iC" style="display:none"><div style="display:flex;gap:14px;justify-content:center"><button class="cb" onclick="mute()">🔇<br>Mute</button><button class="cb" onclick="alert('Speaker')">🔊<br>Speaker</button></div><button class="end" onclick="endC()">📞</button></div></div>
+<script>
+var U="https://wrppacsxotxnskfubfbm.supabase.co",K="sb_publishable_UPw-XOhCxOwAxJcRbC-eag_BfKbD3Qc";
+var dial="",my=localStorage.getItem('seb_my')||("080"+Math.floor(10000000+Math.random()*89999999));
+localStorage.setItem('seb_my',my);document.getElementById('myN').innerText=my;
+var cons=JSON.parse(localStorage.getItem('seb_c')||"[]"),calls=JSON.parse(localStorage.getItem('seb_cl')||"[]");
+var pc=null,ls=null,cur=null,isC=false,last=0,ti=null,sec=0,muted=false;
+function chgNum(){var v=prompt("Your number:",my);if(v){my=v;localStorage.setItem('seb_my',v);document.getElementById('myN').innerText=v;}}
+function sw(t){document.getElementById('tCall').className=t==='call'?'tab on':'tab';document.getElementById('tKey').className=t==='key'?'tab on':'tab';document.getElementById('v-call').style.display=t==='call'?'block':'none';document.getElementById('v-key').style.display=t==='key'?'block':'none';}
+function build(){var d=['1','2','3','4','5','6','7','8','9','*','0','#'];document.getElementById('keys').innerHTML=d.map(x=>"<button class='k' onclick=\"press('"+x+"')\">"+x+"</button>").join("");}
+function press(k){dial+=k;document.getElementById('dial').innerText=dial;}
+function del(){dial=dial.slice(0,-1);document.getElementById('dial').innerText=dial||"Enter number";}
+function clr(){dial="";document.getElementById('dial').innerText="Enter number";}
+function callDial(){if(!dial) return alert("Dial number first");startCall(dial,dial);}
+function addF(){var n=prompt("Friend Name?");if(!n) return;var p=prompt("Friend Phone?");if(!p) return;cons.unshift({n:n,p:p});localStorage.setItem('seb_c',JSON.stringify(cons));render();}
+function render(){document.getElementById('calls').innerHTML=calls.length?"": "<p class='sub'>No calls yet. Tap + to add friend.</p>";document.getElementById('calls').innerHTML+=calls.map(c=>"<div onclick=\"startCall('"+c.n+"','"+c.p+"')\" style='padding:12px 0;border-bottom:1px solid #222'>"+c.n+" • "+c.s+"s 📞</div>").join("");document.getElementById('cons').innerHTML=cons.length?cons.map(c=>"<div onclick=\"startCall('"+c.n+"','"+c.p+"')\" style='padding:12px 0;border-bottom:1px solid #222'>"+c.n+" • "+c.p+" 📞</div>").join(""):"<p class='sub'>No contacts yet.</p>";}
+async function sig(to,t,d){try{await fetch(U+"/rest/v1/call_signals",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({from_phone:my,to_phone:to,type:t,data:[STRIPPED]
+async function mkPC(to){if(pc) return pc;pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});pc.onicecandidate=e=>{if(e.candidate) sig(to,"ice",e.candidate)};pc.ontrack=e=>{var a=document.getElementById('ra');a.srcObject=e.streams[0];a.play().catch(()=>{})};if(!ls) ls=await navigator.mediaDevices.getUserMedia({audio:true});ls.getTracks().forEach(t=>pc.addTrack(t,ls));return pc;}
+function ui(n,role){document.getElementById('av').innerText=(n||"?").charAt(0);document.getElementById('nm').innerText=n;document.getElementById('st').innerText=role==='caller'?"Ringing...":"Incoming call...";document.getElementById('tm').style.display="none";sec=0;document.getElementById('cC').style.display=role==='caller'?'block':'none';document.getElementById('rC').style.display=role==='receiver'?'flex':'none';document.getElementById('iC').style.display="none";document.getElementById('ov').style.display="flex";}
+function timer(){document.getElementById('tm').style.display="block";clearInterval(ti);ti=setInterval(()=>{sec++;var m=String(Math.floor(sec/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');document.getElementById('tm').innerText=m+":"+s;},1000);}
+function inCall(){document.getElementById('st').innerText="Connected • Real Voice";document.getElementById('cC').style.display="none";document.getElementById('rC').style.display="none";document.getElementById('iC').style.display="block";timer();}
+async function startCall(n,p){isC=true;cur={n:n,p:p,off:null};ui(n,'caller');try{var pc2=await mkPC(p);var o=await pc2.createOffer();await pc2.setLocalDescription(o);await sig(p,"offer",{offer:o});}catch(e){alert("Allow Microphone!");}}
+async function ans(){try{var pc2=await mkPC(cur.p);await pc2.setRemoteDescription(new RTCSessionDescription(JSON.parse(cur.off)));var a=await pc2.createAnswer();await pc2.setLocalDescription(a);await sig(cur.p,"answer",{answer:a});inCall();}catch(e){alert("Answer failed");}}
+async function rej(){await sig(cur.p,"reject",{});clean();}
+async function endC(){if(cur) await sig(cur.p,"end",{});clean();alert("Call ended: "+sec+"s");}
+function clean(){clearInterval(ti);document.getElementById('ov').style.display="none";if(pc){try{pc.close();}catch(e){}pc=null;}if(ls){ls.getTracks().forEach(t=>t.stop());ls=null;}if(cur){calls.unshift({n:cur.n,p:cur.p,s:sec});localStorage.setItem('seb_cl',JSON.stringify(calls));render();}sec=0;isC=false;cur=null;}
+function mute(){muted=!muted;if(ls) ls.getAudioTracks().forEach(t=>t.enabled=!muted);alert(muted?"Muted":"Unmuted");}
+setInterval(async()=>{if(!my) return;try{var r=await fetch(U+"/rest/v1/call_signals?to_phone=eq."+encodeURIComponent(my)+"&id=gt."+last+"&order=id.asc&limit=20&select=*",{headers:{apikey:K,Authorization:"Bearer "+K}});var rows=await r.json();if(!Array.isArray(rows)) return;for(var s of rows){last=Math.max(last,s.id);var d={};try{d=JSON.parse(s.data||"{}")}catch(e){}if(s.type==="offer"&&!isC&&document.getElementById('ov').style.display!=="flex"){isC=false;cur={n:s.from_phone,p:s.from_phone,off:JSON.stringify(d.offer)};ui(s.from_phone,'receiver');}else if(s.type==="answer"&&isC){try{await pc.setRemoteDescription(new RTCSessionDescription(d.answer));inCall();}catch(e){}}else if(s.type==="ice"&&pc){try{await pc.addIceCandidate(new RTCIceCandidate(d));}catch(e){}}else if(s.type==="reject"&&isC){alert("Receiver rejected");clean();}else if(s.type==="end"){if(document.getElementById('ov').style.display==="flex"){alert("Other person ended");clean();}}}}catch(e){}},2000);
+build();render();
+</script>
+</body>
+</html>
